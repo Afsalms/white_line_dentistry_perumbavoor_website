@@ -215,19 +215,9 @@
     addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'ArrowLeft') show(gi - 1); if (e.key === 'ArrowRight') show(gi + 1); });
   }
 
-  /* service cards: tap to open details (touch), keyboard Enter */
-  const svcs = $$('.svc');
-  svcs.forEach(c => {
-    c.addEventListener('click', e => {
-      if (e.target.closest('a,button')) return;
-      const open = !c.classList.contains('open');
-      svcs.forEach(x => x.classList.remove('open'));
-      c.classList.toggle('open', open);
-    });
-    c.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === c) c.click(); });
-  });
-  document.addEventListener('click', e => { if (!e.target.closest('.svc')) svcs.forEach(x => x.classList.remove('open')); });
-  const flash = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('svc')) { t.classList.add('flash', 'open'); setTimeout(() => t.classList.remove('flash'), 1800); } };
+  /* service cards: tapping anywhere on a card opens booking for that treatment */
+  $$('.svc').forEach(c => c.addEventListener('click', e => { if (!e.target.closest('a,button')) $('.svc__go', c).click(); }));
+  const flash = () => { const t = location.hash && document.getElementById(location.hash.slice(1)); if (t && t.classList.contains('svc')) { t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 1800); } };
   addEventListener('hashchange', flash); flash();
 
   /* FAQ: one open at a time */

@@ -151,19 +151,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 .svc__go{align-self:flex-end;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--teal);color:var(--teal);display:grid;place-items:center;margin-top:8px;transition:background .25s,color .25s,transform .3s var(--ease)}
 .svc__go svg{width:16px;height:16px}
 .svc:hover .svc__go{background:var(--teal);color:#fff;transform:rotate(-45deg)}
-.svc__more{position:absolute;inset:0;background:linear-gradient(180deg,#05595E,#033F45);color:#fff;padding:20px 18px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s var(--ease);pointer-events:none}
-.svc:hover .svc__more,.svc:focus-within .svc__more,.svc.open .svc__more{opacity:1;transform:none;pointer-events:auto}
-.svc{cursor:pointer;scroll-margin-top:100px}
-.svc.flash{box-shadow:0 0 0 3px var(--gold),var(--shadow)}
-@media (hover:none){.svc:hover .svc__more{opacity:0;pointer-events:none}.svc.open .svc__more{opacity:1;pointer-events:auto}.svc:hover{transform:none}}
-.svc__more h3{color:#fff;font-size:18px}
-.svc__more ul{list-style:none;display:grid;gap:7px;font-size:13.5px}
-.svc__more li{display:flex;gap:8px;align-items:flex-start}
-.svc__more li::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23033F45' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat}
-.svc__more .who{font-size:12.5px;color:#BFE0DF;margin-top:auto}
-.svc__more .who a{color:#fff;font-weight:700}
-.svc__more .btn{min-height:40px;font-size:14px;padding:0 14px;background:#fff;color:var(--teal-d)}
-
 /* advantage */
 .adv{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(4,minmax(0,1fr));align-items:center;background:var(--mint);border-radius:26px;padding:34px 30px}
 .adv__t h2{font-size:clamp(28px,3vw,38px);margin-top:12px}
@@ -327,6 +314,8 @@ h2{font-size:clamp(30px,3.6vw,44px)}
 .ftr{background:var(--teal-d);color:#D3E8E8;margin-top:clamp(70px,9vw,110px)}
 .ftr__top{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:30px;align-items:center;padding:34px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .ftr__top > *+*{padding-left:30px;border-left:1px solid rgba(255,255,255,.14)}
+.ftr__logo{display:inline-block;text-decoration:none}
+.logo,.vid,.soc a,.skip{text-decoration:none}
 .ftr__logo img{height:58px;width:auto}
 .ftr__logo small{display:block;font-size:12px;letter-spacing:.26em;color:var(--gold);margin-top:6px;font-weight:700}
 .ftr .crow span{color:#fff}
@@ -415,8 +404,6 @@ h2{font-size:clamp(30px,3.6vw,44px)}
   .svc__b{padding:12px 12px 14px}
   .svc__b h3{font-size:15.5px}
   .svc__b p{font-size:12.5px}
-  .svc__more{padding:14px}
-  .svc__more ul{font-size:12.5px}
   .trust li{padding-right:12px;margin-right:12px;font-size:13px}
   .trust svg{width:20px;height:20px}
   .dcard{flex-basis:calc((100% - 12px)/2)}
